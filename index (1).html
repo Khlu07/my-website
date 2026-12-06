@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khalid Ahmed | Portfolio</title>
+  <meta name="description" content="Portfolio of Khalid Ahmed, Multimedia and Web Technologies student at Jazan University.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --ink: #14213d;
+      --muted: #4d5b78;
+      --line: #c9d3e3;
+      --accent: #2b4eff;
+      --mark: #ffe45c;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    a { color: var(--accent); }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    h1, h2, h3, .brand, .menu a, .btn, .level {
+      font-family: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+    }
+
+    /* Text you still need to replace with your own information */
+    .fill { background: var(--mark); padding: 0 4px; border-radius: 3px; }
+
+    /* ---------- Top menu ---------- */
+    .menu {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px 24px;
+      padding: 12px max(24px, 6vw);
+      background: rgba(238, 242, 247, 0.95);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand { font-weight: 800; color: var(--ink); text-decoration: none; }
+
+    .menu nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+
+    .menu nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+    }
+
+    .menu nav a:hover { color: var(--accent); }
+
+    /* ---------- Layout ---------- */
+    main { max-width: 1040px; margin: 0 auto; padding: 0 max(24px, 6vw); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 50px;
+      align-items: center;
+      padding: 80px 0 60px;
+    }
+
+    .hero h1 {
+      font-size: clamp(46px, 9vw, 96px);
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(transparent 62%, var(--mark) 62%);
+    }
+
+    .hero p { margin-top: 22px; max-width: 46ch; color: var(--muted); }
+
+    .portrait {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--mark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Bricolage Grotesque", Arial, sans-serif;
+      font-weight: 800;
+      font-size: 72px;
+      overflow: hidden;
+    }
+
+    .portrait img { width: 100%; height: 100%; object-fit: cover; }
+
+    .btn {
+      display: inline-block;
+      margin-top: 26px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+    }
+
+    .btn:hover { background: #1c37c9; }
+
+    .quick {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      padding-bottom: 60px;
+    }
+
+    .quick a {
+      display: block;
+      padding: 20px 22px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .quick a:hover { border-color: var(--accent); }
+    .quick h3 { font-size: 20px; margin-bottom: 4px; }
+    .quick p { font-size: 16px; color: var(--muted); }
+
+    section.page {
+      padding: 64px 0 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    section.page > h2 {
+      font-size: clamp(34px, 6vw, 52px);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    section.page > .lead { color: var(--muted); max-width: 56ch; margin-bottom: 36px; }
+
+    .block {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 40px;
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .block > h3 { font-size: 22px; line-height: 1.25; }
+
+    .item + .item { margin-top: 26px; }
+    .item h4 { font-family: "Bricolage Grotesque", Arial, sans-serif; font-size: 19px; }
+    .item .meta { color: var(--muted); font-size: 16px; }
+
+    /* Skill list */
+    .skill-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .skill-row:first-child { padding-top: 0; }
+    .level { color: var(--muted); font-weight: 500; font-size: 16px; }
+
+    /* Course list */
+    .courses { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 30px; }
+    .courses li strong { font-family: "Bricolage Grotesque", Arial, sans-serif; font-weight: 700; }
+    .courses li span { display: block; color: var(--muted); font-size: 16px; }
+
+    footer {
+      max-width: 1040px;
+      margin: 40px auto 0;
+      padding: 28px max(24px, 6vw) 50px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* ---------- Small screens ---------- */
+    @media (max-width: 720px) {
+      body { font-size: 17px; }
+      .hero { grid-template-columns: 1fr; padding: 50px 0 40px; gap: 30px; }
+      .portrait { width: 140px; height: 140px; font-size: 46px; order: -1; }
+      .quick { grid-template-columns: 1fr; }
+      .block { grid-template-columns: 1fr; gap: 14px; padding: 26px 0; }
+      .courses { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="menu">
+    <a class="brand" href="#home">Khalid Ahmed</a>
+    <nav aria-label="Main menu">
+      <a href="#home">Home</a>
+      <a href="#program">Program Development</a>
+      <a href="#experience">Experience</a>
+      <a href="#professional">Professional Development</a>
+      <a href="#academics">Academics</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ================= HOME ================= -->
+    <div class="hero" id="home">
+      <div>
+        <h1>Hi, I'm <span>Khalid.</span></h1>
+        <p>I study Multimedia and Web Technologies at Jazan University. I am learning to plan, build and publish websites.</p>
+        <p class="fill">[Write one or two sentences about what you enjoy and what you do outside class.]</p>
+        <a class="btn" href="#academics">See my academic work</a>
+      </div>
+      <!-- To use your own photo: upload photo.jpg and replace the letters below with <img src="photo.jpg" alt="Khalid Ahmed"> -->
+      <div class="portrait" aria-hidden="true">KA</div>
+    </div>
+
+    <div class="quick">
+      <a href="#program"><h3>Program Development</h3><p>How my skills grew this term and what I learned about my own process.</p></a>
+      <a href="#experience"><h3>Experience</h3><p>Projects and roles, with what I did and what I took from each.</p></a>
+      <a href="#professional"><h3>Professional Development</h3><p>Courses, certificates and the tools I am learning on my own.</p></a>
+      <a href="#academics"><h3>Academics</h3><p>My courses at Jazan University and the assignments I am proud of.</p></a>
+    </div>
+
+    <!-- ================= PROGRAM DEVELOPMENT ================= -->
+    <section class="page" id="program">
+      <h2>Program Development</h2>
+      <p class="lead">A record of how my skills have changed during the program and how I think about my own learning.</p>
+
+      <div class="block">
+        <h3>Skill growth</h3>
+        <div>
+          <div class="skill-row"><span>HTML</span><span class="level fill">[Beginner / Intermediate / Advanced]</span></div>
+          <div class="skill-row"><span>CSS</span><span class="level fill">[Beginner / Intermediate / Advanced]</span></div>
+          <div class="skill-row"><span>Publishing with GitHub Pages</span><span class="level fill">[Beginner / Intermediate / Advanced]</span></div>
+          <div class="skill-row"><span class="fill">[Another skill]</span><span class="level fill">[Level]</span></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Reflections</h3>
+        <div>
+          <div class="item">
+            <h4>What worked</h4>
+            <p class="fill">[Describe a habit or method that helped you learn.]</p>
+          </div>
+          <div class="item">
+            <h4>What was hard</h4>
+            <p class="fill">[Describe a difficulty and how you dealt with it.]</p>
+          </div>
+          <div class="item">
+            <h4>Next steps</h4>
+            <p class="fill">[List what you plan to learn or build next.]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="page" id="experience">
+      <h2>Experience</h2>
+      <p class="lead">Projects and roles where I used what I learned, with what I did and what I learned from each.</p>
+
+      <div class="block">
+        <h3>Projects and roles</h3>
+        <div>
+          <div class="item">
+            <h4>Course website, MWD212 Web Authoring</h4>
+            <p class="meta">Student project &middot; Jazan University</p>
+            <p>Built a multi-section website with a header, navigation menu, semester buttons and course descriptions, then published it on GitHub Pages. <a href="https://khlu07.github.io/my-website/">Open the website</a></p>
+          </div>
+          <div class="item">
+            <h4 class="fill">[Role or project title]</h4>
+            <p class="meta fill">[Organization] &middot; [Dates]</p>
+            <p class="fill">[What you did and what you learned.]</p>
+          </div>
+          <div class="item">
+            <h4 class="fill">[Volunteer work, internship or club]</h4>
+            <p class="meta fill">[Organization] &middot; [Dates]</p>
+            <p class="fill">[What you did and what you learned.]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROFESSIONAL DEVELOPMENT ================= -->
+    <section class="page" id="professional">
+      <h2>Professional Development</h2>
+      <p class="lead">Courses, certificates and self-directed work that go beyond the classroom.</p>
+
+      <div class="block">
+        <h3>Courses and certificates</h3>
+        <div>
+          <div class="item">
+            <h4 class="fill">[Course or certificate name]</h4>
+            <p class="meta fill">[Platform] &middot; [Year]</p>
+            <p class="fill">[What you learned.]</p>
+          </div>
+          <div class="item">
+            <h4 class="fill">[Second course or workshop]</h4>
+            <p class="meta fill">[Platform] &middot; [Year]</p>
+            <p class="fill">[What you learned.]</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Side projects</h3>
+        <div>
+          <div class="item">
+            <h4>This portfolio</h4>
+            <p>Designed and coded as one HTML file with its CSS inside, and hosted for free on GitHub Pages.</p>
+          </div>
+          <div class="item">
+            <h4 class="fill">[Another project you built on your own]</h4>
+            <p class="fill">[One sentence about it.]</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Reading</h3>
+        <p class="fill">[List books or articles about design or technology, with a note on what each one taught you.]</p>
+      </div>
+    </section>
+
+    <!-- ================= ACADEMICS ================= -->
+    <section class="page" id="academics">
+      <h2>Academics</h2>
+      <p class="lead">Multimedia and Web Technologies, Jazan University, Saudi Arabia.</p>
+
+      <div class="block">
+        <h3>Courses</h3>
+        <ul class="courses">
+          <li><strong>MWD210</strong><span>Scripting Programming</span></li>
+          <li><strong>MWD211</strong><span>UX Design</span></li>
+          <li><strong>MWD212</strong><span>Web Authoring</span></li>
+          <li><strong>MWD213</strong><span>Multiplatform Animations</span></li>
+          <li><strong>MWD214</strong><span>Network Technologies</span></li>
+          <li><strong>MWD215</strong><span>Professional Ethics in Information Technology</span></li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3>Featured assignments</h3>
+        <div>
+          <div class="item">
+            <h4>Course website</h4>
+            <p>A styled page with a header, menu, sidebar and course cards, published online. <a href="https://khlu07.github.io/my-website/">Open it</a></p>
+          </div>
+          <div class="item">
+            <h4>Portfolio website</h4>
+            <p>The page you are reading now.</p>
+          </div>
+          <div class="item">
+            <h4 class="fill">[Another assignment you are proud of]</h4>
+            <p class="fill">[One sentence about it.]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>Khalid Ahmed &middot; ID 202603269 &middot; Multimedia and Web Technologies, Jazan University</footer>
+
+</body>
+</html>
