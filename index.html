@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multimedia and Web Technologies - Khalid Ahmed</title>
+  <style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: "Times New Roman", Times, serif;
+  color: #000;
+  background: #ffff55;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  display: flex;
+  height: 24px;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.top-date {
+  flex: 0 0 40%;
+  background: #3d9970;
+  padding-left: 2px;
+}
+
+.top-login {
+  flex: 0 0 33%;
+  background: #ffff55;
+  text-align: center;
+}
+
+.top-search {
+  flex: 1;
+  background: #77ff44;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 2px;
+}
+
+.top-search input {
+  width: 135px;
+  height: 16px;
+  font-size: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 0 5px;
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  height: 220px;
+}
+
+.logo-box {
+  flex: 0 0 20%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.banner {
+  flex: 0 0 37.6%;
+  background: #1c1c1c;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.banner h1 {
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.banner h1 span {
+  color: #d9a441;
+}
+
+.code-pill {
+  display: inline-block;
+  margin: 18px 0 14px;
+  padding: 7px 12px;
+  border-radius: 14px;
+  background: #3a3a3a;
+  color: #e8c27a;
+  font-size: 12px;
+}
+
+.student-info {
+  display: flex;
+  gap: 34px;
+}
+
+.student-info small {
+  color: #c8c8c8;
+  font-size: 10px;
+}
+
+.student-info strong {
+  font-size: 15px;
+}
+
+.campus-box {
+  flex: 1;
+  background: #cfe3f2;
+}
+
+.campus-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- Navigation ---------- */
+.nav {
+  display: flex;
+  height: 27px;
+  line-height: 27px;
+  font-size: 15px;
+}
+
+.nav a {
+  text-align: center;
+}
+
+.nav-about    { flex: 0 0 20.3%; background: #77ee77; font-weight: bold; }
+.nav-programs { flex: 0 0 9.5%;  background: #2a6362; color: #fff; text-align: left !important; padding-left: 18px; }
+.nav-faculty  { flex: 0 0 10.7%; background: #2a6362; color: #fff; text-align: left !important; padding-left: 18px; }
+.nav-events   { flex: 0 0 20.3%; background: #f0a030; font-weight: bold; }
+.nav-contact  { flex: 0 0 18.3%; background: #ffff55; font-weight: bold; }
+.nav-rest     { flex: 1; background: #2a6362; }
+.nav-programs { flex-basis: 20%; }
+.nav-faculty  { flex-basis: 20%; }
+
+/* ---------- Main ---------- */
+.main {
+  display: flex;
+  height: 457px;
+}
+
+.sidebar {
+  flex: 0 0 20%;
+  background: #66ffff;
+  padding: 16px 0 0 26px;
+}
+
+.sem {
+  display: block;
+  width: 188px;
+  height: 58px;
+  margin-bottom: 25px;
+  background: #00008b;
+  border-radius: 14px;
+  text-align: center;
+  line-height: 58px;
+  font-size: 30px;
+  color: #1a1aff;
+  text-decoration: underline;
+}
+
+.sem.current {
+  color: #000;
+  text-decoration: none;
+}
+
+.courses {
+  flex: 1;
+  background: #ee33ff;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  padding: 20px 100px 0 45px;
+  column-gap: 40px;
+}
+
+.course {
+  overflow: hidden;
+  height: 195px;
+}
+
+.course-title {
+  font-size: 14px;
+  font-weight: bold;
+  min-height: 36px;
+  padding-top: 6px;
+}
+
+.course h2 {
+  font-size: 17px;
+  margin: 6px 0 14px;
+}
+
+.course p {
+  font-size: 14px;
+  line-height: 17.5px;
+  text-align: justify;
+  height: 92px;
+  overflow: hidden;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  height: 90px;
+  background: #ffff55;
+  font-size: 14px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 800px) {
+  .header { height: auto; flex-wrap: wrap; }
+  .logo-box, .banner, .campus-box { flex: 1 1 100%; min-height: 160px; }
+  .nav { flex-wrap: wrap; height: auto; }
+  .nav a { flex: 1 1 50% !important; }
+  .main { flex-direction: column; height: auto; }
+  .sidebar { flex: none; padding: 16px; }
+  .courses { grid-template-columns: 1fr; padding: 20px; }
+  .course { height: auto; }
+  .course p { height: auto; }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="top-date" id="today"></div>
+    <div class="top-login"><a href="#">Login</a></div>
+    <div class="top-search">
+      <label for="q">Search</label>
+      <input type="text" id="q" placeholder="Enter your content to search">
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo-box">
+      <img src="logo.png" alt="University logo">
+    </div>
+
+    <div class="banner">
+      <div class="banner-text">
+        <h1>Multimedia and<br><span>Web technologies</span></h1>
+        <div class="code-pill">&lt;/&gt; Course code | MWD212</div>
+        <div class="student-info">
+          <p><small>Your name</small><br><strong>Khalid Ahmed</strong></p>
+          <p><small>ID</small><br><strong>202603269</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="campus-box">
+      <img src="campus.jpg" alt="University campus">
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <a href="#" class="nav-about">About</a>
+    <a href="#" class="nav-programs">Programs &#9660;</a>
+    <a href="#" class="nav-faculty">Faculty &#9660;</a>
+    <a href="#" class="nav-events">Events</a>
+    <a href="#" class="nav-contact">Contact Us</a>
+    <span class="nav-rest"></span>
+  </nav>
+
+  <!-- Main area -->
+  <div class="main">
+
+    <aside class="sidebar">
+      <a href="#" class="sem current">Semester 1</a>
+      <a href="#" class="sem">Semester 2</a>
+      <a href="#" class="sem">Semester 3</a>
+      <a href="#" class="sem">Semester 4</a>
+    </aside>
+
+    <section class="courses">
+
+      <article class="course">
+        <h3 class="course-title">MWD210 &ndash; Scripting Programming</h3>
+        <h2>Description of the Course</h2>
+        <p>This course to introduce students to web authoring. Students will learn web authoring concepts, content management techniques, and creating dynamic web pages using authoring tools. Moreover, students will practice building and publishing websites.</p>
+      </article>
+
+      <article class="course">
+        <h3 class="course-title">MWD211 &ndash; UX Design</h3>
+        <h2>Description of the Course</h2>
+        <p>This course to introduce students to web authoring. Students will learn web authoring concepts, content management techniques, and creating dynamic web pages using authoring tools. Moreover, students will practice building and publishing websites.</p>
+      </article>
+
+      <article class="course">
+        <h3 class="course-title">MWD212 &ndash; Web Authoring</h3>
+        <h2>Description of the Course</h2>
+        <p>This course to introduce students to web authoring. Students will learn web authoring concepts, content management techniques, and creating dynamic web pages using authoring tools. Moreover, students will practice building and publishing websites.</p>
+      </article>
+
+      <article class="course">
+        <h3 class="course-title">MWD213 &ndash; Multiplatform Animations</h3>
+        <h2>Description of the Course</h2>
+        <p>This course to introduce students to web authoring. Students will learn web authoring concepts, content management techniques, and creating dynamic web pages using authoring tools. Moreover, students will practice building and publishing websites.</p>
+      </article>
+
+      <article class="course">
+        <h3 class="course-title">MWD214 &ndash; Network Technologies</h3>
+        <h2>Description of the Course</h2>
+        <p>This course to introduce students to web authoring. Students will learn web authoring concepts, content management techniques, and creating dynamic web pages using authoring tools. Moreover, students will practice building and publishing websites.</p>
+      </article>
+
+      <article class="course">
+        <h3 class="course-title">MWD215 &ndash; Professional Ethics in Information Technology</h3>
+        <h2>Description of the Course</h2>
+        <p>This course to introduce students to web authoring. Students will learn web authoring concepts, content management techniques, and creating dynamic web pages using authoring tools. Moreover, students will practice building and publishing websites.</p>
+      </article>
+
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    &copy;2026 Designed by Khalid Ahmed
+  </footer>
+
+  <script>
+    // Show today's date in the top bar
+    document.getElementById("today").textContent =
+      new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  </script>
+</body>
+</html>
